@@ -1,26 +1,30 @@
 {
-  "generated_at": "2026-11-29T00:52:23.016370+00:00",
-  "status": "READY",
-  "render_allowed": true,
+  "generated_at": "2026-11-29T07:08:02.197141+00:00",
+  "status": "BLOCKED",
+  "render_allowed": false,
   "full_quality": false,
-  "blocking_reasons": [],
+  "blocking_reasons": [
+    "trends_not_healthy_fresh_top10",
+    "f33_not_full_healthy_fresh",
+    "forum_signal_not_usable_fresh"
+  ],
   "target_vietnam_date": "2026-11-29",
   "inputs": {
     "trends": {
       "path": "trends_vn_latest.json",
-      "ok": true,
+      "ok": false,
       "status": "HEALTHY",
       "captured_at": "2026-11-29T00:49:29.281769+00:00",
-      "age_minutes": 2.9,
+      "age_minutes": 378.5,
       "top10_count": 10
     },
     "f33": {
       "path": "voz_f33_latest.json",
       "vietnam_date": "2026-11-29",
-      "ok": true,
+      "ok": false,
       "status": "HEALTHY",
       "generated_at": "2026-11-28T22:16:19.635Z",
-      "age_minutes": 156.1,
+      "age_minutes": 531.7,
       "run_id": 46195634232,
       "artifact_id": 15283192472,
       "threads_discovered": 13,
@@ -31,10 +35,10 @@
     },
     "forum_signal": {
       "path": "forum_signal_latest.json",
-      "ok": true,
+      "ok": false,
       "status": "DEGRADED",
       "generated_at": "2026-11-29T00:52:06.410Z",
-      "age_minutes": 0.3,
+      "age_minutes": 375.9,
       "run_id": 46208016712,
       "artifact_id": 15288349268,
       "crawl_outcome": "success"
