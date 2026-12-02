@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.2",
+  "target_date": "2026-12-02",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "selection_policy": "latest_valid_snapshot_semantically_belonging_to_target_date",
+  "recovery_policy": "current_pointer_plus_pointer_and_dated_git_history",
+  "close_policy": {
+    "trends_min_local_hour": 20,
+    "f33_min_local_hour": 19,
+    "f33_after_midnight_grace_hours": 3,
+    "forum_min_local_hour": 20
+  },
+  "status": "BLOCKED",
+  "render_allowed": false,
+  "full_quality": false,
+  "close_quality": false,
+  "blocking_reasons": [
+    "f33_not_healthy",
+    "f33_pages_incomplete",
+    "f33_missing_pages",
+    "f33_no_threads"
+  ],
+  "inputs": {
+    "trends": {
+      "path": "trends_vn_history/2026-12-02.json",
+      "present": true,
+      "sha256": "939af22455d5cbcdc82a95fa652058cd8e5c4401427d525aed0670fba529831f",
+      "status": "HEALTHY",
+      "vietnam_date": "2026-12-02",
+      "captured_at": "2026-12-02T11:52:17.847515+00:00",
+      "top10_count": 10
+    },
+    "f33": {
+      "path": "voz_f33_history/2026-12-02.json",
+      "present": true,
+      "sha256": "e748c7bf2e719876e699d1d9e3317842302f635fc0fe3a631df7b4729ee83844",
+      "status": "FAILED",
+      "vietnam_date": "2026-12-02",
+      "generated_at": "2026-12-02T13:17:00.899Z",
+      "run_id": 46889515645,
+      "artifact_id": 15607983402,
+      "threads_discovered": null,
+      "expected_pages_total": null,
+      "fetched_pages_total": null,
+      "missing_pages_total": null,
+      "posts_total": null,
+      "target_date_source": "workflow_dispatch_input"
+    },
+    "forum_signal": {
+      "path": "forum_signal_history/2026-12-02.json",
+      "present": true,
+      "sha256": "ed95b70be2470780fa7fb27ec75d7ffa37dba2634c0511c6547e2c5fc6af6f08",
+      "status": "DEGRADED",
+      "vietnam_date": "2026-12-02",
+      "generated_at": "2026-12-02T11:57:57.738Z",
+      "run_id": 46875389888,
+      "artifact_id": 15600478405,
+      "posts_total": 726,
+      "crawl_outcome": "success"
+    }
+  }
+}
