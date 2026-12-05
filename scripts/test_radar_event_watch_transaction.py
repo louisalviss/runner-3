@@ -79,4 +79,13 @@ class Test(unittest.TestCase):
         self.s.mode="mismatch"
         with self.assertRaisesRegex(RuntimeError,"RECONCILIATION_REQUIRED"):self.run_tx(True)
         self.assertEqual(self.s.writes,1)
+    def test_owner_requires_exact_batch(self):
+        from unittest.mock import patch
+        self.seal()
+        with patch.object(r,"EVENT_BATCH",str(self.p)):
+            self.p.write_text(json.dumps(self.b))
+            with self.assertRaisesRegex(ValueError,"EXPECTED_BATCH_REQUIRED"):
+                r.run_event_watch_shadow(commit=True)
+            with self.assertRaisesRegex(ValueError,"EVENT_BATCH_CHANGED"):
+                r.run_event_watch_shadow(commit=True,expected_batch_sha="0"*64)
 if __name__=="__main__":unittest.main()
