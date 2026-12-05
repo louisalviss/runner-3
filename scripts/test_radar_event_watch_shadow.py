@@ -26,17 +26,81 @@ class Tests(unittest.TestCase):
         p=m.project(c,self.select(),self.now)
         self.assertEqual(p,m.project(p,self.select(),self.now))
         self.assertEqual(p["cross_radar_handoff"]["global_to_opportunity"],c["cross_radar_handoff"]["global_to_opportunity"])
-        self.assertNotIn("event_reaction_shadow_v1",c["cross_radar_handoff"])
+        self.assertNotIn(m.KEY,c["cross_radar_handoff"])
     def test_replay_isolation(self):
-        p=m.project({"cross_radar_handoff":{}},self.select(),self.now,replay=True)
-        with self.assertRaisesRegex(ValueError,"REPLAY_LIVE_MIX"):m.project(p,self.select(),self.now)
+        p=m.project({"cross_radar_handoff":{}},self.select(),self.now,replay=True,replay_cutoff=self.now)
+        with self.assertRaisesRegex(ValueError,"REPLAY_LIVE_MIX_OR_SCHEMA"):m.project(p,self.select(),self.now)
     def test_replay_cutoff(self):
         self.assertEqual(m.select(self.seal(),self.now,replay_cutoff="2026-12-03T02:35:59Z"),[])
     def test_new_phase(self):
         p=m.project({"cross_radar_handoff":{}},self.select(),self.now)
         self.row["key"]="b"*64;self.row["title"]="NSA says no immediate threat to cryptography"
         p=m.project(p,self.select(),self.now)
-        f=p["cross_radar_handoff"]["event_reaction_shadow_v1"]["families"][m.FAMILY]
-        self.assertEqual(len(f["rows"]),2)
-        self.assertEqual(f["state"],"EVENT_WATCH_RESEARCH_ONLY")
+        f=p["cross_radar_handoff"][m.KEY]["families"][m.FAMILY]
+        self.assertEqual(len(f["episodes"][f["active"]]["rows"]),2)
+        self.assertEqual(f["episodes"][f["active"]]["state"],"EVENT_WATCH_RESEARCH_ONLY")
+    def family(self,p):return p["cross_radar_handoff"][m.KEY]["families"][m.FAMILY]
+    def late(self):
+        self.now="2026-12-04T03:00:00+00:00"
+        self.b["generated_at"]="2026-12-04T02:55:00Z"
+        self.row.update(key="b"*64,published_at="2026-12-04T02:10:00Z",first_seen_at="2026-12-04T02:36:00Z")
+    def test_expiry_without_new_rows(self):
+        p=m.project({"cross_radar_handoff":{}},self.select(),self.now)
+        p=m.project(p,[],"2026-12-04T02:36:00Z")
+        f=self.family(p)
+        self.assertIsNone(f["active"])
+        self.assertEqual(next(iter(f["episodes"].values()))["state"],"EXPIRED_REVIEW_ONLY")
+    def test_no_extension(self):
+        p=m.project({"cross_radar_handoff":{}},self.select(),self.now)
+        self.row.update(key="b"*64,first_seen_at="2026-12-03T02:45:00Z")
+        p=m.project(p,self.select(),self.now)
+        e=next(iter(self.family(p)["episodes"].values()))
+        self.assertEqual(e["expires_at"],"2026-12-04T02:36:00+00:00")
+    def test_late_pending_not_reopen(self):
+        p=m.project({"cross_radar_handoff":{}},self.select(),self.now)
+        self.late()
+        p=m.project(p,self.select(),self.now)
+        f=self.family(p)
+        self.assertIsNone(f["active"])
+        self.assertEqual(len(f["episodes"]),1)
+        self.assertIn("b"*64,f["pending"])
+        self.assertEqual(p,m.project(p,self.select(),self.now))
+    def test_owner_reopen(self):
+        p=m.project({"cross_radar_handoff":{}},self.select(),self.now)
+        self.late();p=m.project(p,self.select(),self.now)
+        review={"material_new_event":True,"source_key":"b"*64,"evidence_ref":"owner-review:test"}
+        p=m.propose_reopen(p,m.FAMILY,"b"*64,"OWNER:second_event",review,self.now)
+        f=self.family(p)
+        self.assertEqual(len(f["episodes"]),2)
+        self.assertEqual(f["active"],"OWNER:second_event")
+        self.assertEqual(f["episodes"][f["active"]]["signal_state"],"NOT_AUTHORIZED")
+    def test_no_unreviewed_reopen(self):
+        p=m.project({"cross_radar_handoff":{}},self.select(),self.now)
+        self.late();p=m.project(p,self.select(),self.now)
+        with self.assertRaisesRegex(ValueError,"REOPEN_EVIDENCE_REQUIRED"):
+            m.propose_reopen(p,m.FAMILY,"b"*64,"OWNER:second_event",{},self.now)
+    def test_oil(self):
+        self.row.update(feed_id="geopolitics",title="Iran claims tankers hit sea mines in Strait of Hormuz")
+        r=self.select()[0]
+        self.assertEqual(r["asset"],"CRUDE_OIL")
+        self.assertEqual(r["mapping_status"],"HYPOTHESIS_NEEDS_OWNER_REVIEW")
+    def test_hormuz_non_oil(self):
+        self.row.update(feed_id="P0",title="F-16 goes down over Strait of Hormuz")
+        self.assertEqual(self.select(),[])
+    def test_old_publication(self):
+        self.row["published_at"]="2026-12-01T02:10:00Z"
+        self.assertEqual(self.select(),[])
+    def test_regression(self):
+        p=m.project({"cross_radar_handoff":{}},self.select(),self.now)
+        with self.assertRaisesRegex(ValueError,"CLOCK_REGRESSION"):
+            m.project(p,[],"2026-12-03T02:59:00Z")
+    def test_replay_explicit_clock(self):
+        with self.assertRaisesRegex(ValueError,"REPLAY_CLOCK_REQUIRED"):
+            m.project({"cross_radar_handoff":{}},self.select(),self.now,replay=True)
+    def test_replay_expiry_uses_cutoff(self):
+        p=m.project({"cross_radar_handoff":{}},self.select(),"2026-12-05T03:00:00Z",replay=True,replay_cutoff=self.now)
+        self.assertIsNotNone(self.family(p)["active"])
+    def test_legacy_rejected(self):
+        with self.assertRaisesRegex(ValueError,"LEGACY_SHADOW_REVIEW_REQUIRED"):
+            m.project({"cross_radar_handoff":{"event_reaction_shadow_v1":{}}},self.select(),self.now)
 if __name__=="__main__":unittest.main()
