@@ -103,4 +103,11 @@ class Tests(unittest.TestCase):
     def test_legacy_rejected(self):
         with self.assertRaisesRegex(ValueError,"LEGACY_SHADOW_REVIEW_REQUIRED"):
             m.project({"cross_radar_handoff":{"event_reaction_shadow_v1":{}}},self.select(),self.now)
+    def test_exact_expiry_cutoff(self):
+        self.row["published_at"]="2026-12-02T03:00:00Z"
+        self.assertEqual(self.select(),[])
+    def test_project_exact_expiry(self):
+        rows=self.select()
+        p=m.project({"cross_radar_handoff":{}},rows,"2026-12-04T02:10:00Z")
+        self.assertFalse(any(f["active"] for f in p["cross_radar_handoff"][m.KEY]["families"].values()))
 if __name__=="__main__":unittest.main()
