@@ -644,13 +644,153 @@ def run_quick_sources():
     return 0
 
 
+
+# Research-only event watch uses the existing checkpoint owner and CAS writer.
+# The separate Global collector and the ordinary G2O economic review stay unchanged.
+EVENT_BATCH = "/var/lib/ai-scan-hub/batches/global-viral-radar/latest.json"
+EVENT_ENGINE = "/opt/agy-knowledge/core/01_Canonical/Finance/07_Trading/Opportunity Radar/Recall-Evidence-20261111.json"
+
+def _event_replace_engine(path, expected, replacement):
+    import os
+    import stat
+    import tempfile
+    from pathlib import Path
+    p = Path(path)
+    st = p.lstat()
+    if not stat.S_ISREG(st.st_mode) or p.read_bytes() != expected:
+        raise RuntimeError("EVENT_ENGINE_REVISION_CONFLICT")
+    fd, tmp = tempfile.mkstemp(prefix=".event-watch-", dir=p.parent)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            os.fchmod(stream.fileno(), stat.S_IMODE(st.st_mode))
+            os.fchown(stream.fileno(), st.st_uid, st.st_gid)
+            stream.write(replacement)
+            stream.flush()
+            os.fsync(stream.fileno())
+        if p.read_bytes() != expected:
+            raise RuntimeError("EVENT_ENGINE_REVISION_CONFLICT")
+        os.replace(tmp, p)
+        dfd = os.open(p.parent, os.O_DIRECTORY)
+        try:
+            os.fsync(dfd)
+        finally:
+            os.close(dfd)
+        if p.read_bytes() != replacement:
+            raise RuntimeError("EVENT_ENGINE_READBACK")
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+
+def event_watch_transaction(svc, batch, engine_path, *, now_fn=None, commit=False):
+    """Existing-owner transaction. Preview never writes. No signal or delivery.
+    CAS conflict/uncertain mirror parity stops, rather than retrying or rebasing.
+    """
+    import radar_event_watch_shadow as shadow
+    from pathlib import Path
+    clock = now_fn or (lambda: datetime.now(timezone.utc).isoformat())
+    shadow.select(batch, clock())  # Reject corrupt/stale batch before remote access.
+    engine = Path(engine_path)
+    with svc.path_lock(CHECKPOINT):
+        raw, meta = svc.download_text(CHECKPOINT)
+        rev = meta.get("rev")
+        original = raw.encode()
+        if not isinstance(rev, str) or not rev or engine.is_symlink() or engine.read_bytes() != original:
+            raise RuntimeError("EVENT_ENGINE_DROPBOX_PARITY_OR_REV")
+        old = json.loads(raw)
+        handoff = old["cross_radar_handoff"]
+        if handoff.get("schema") != "global-opportunity-handoff-v1":
+            raise ValueError("EVENT_CHECKPOINT_OWNER")
+        now = clock()
+        rows = shadow.select(batch, now)
+        if not rows and shadow.KEY not in handoff:
+            projected = old
+        else:
+            projected = shadow.project(old, rows, now)
+        # Prove every non-shadow field remains unchanged.
+        def without_shadow(obj):
+            x = dict(obj)
+            h = dict(x["cross_radar_handoff"])
+            h.pop(shadow.KEY, None)
+            x["cross_radar_handoff"] = h
+            return x
+        if without_shadow(projected) != without_shadow(old):
+            raise RuntimeError("EVENT_SCOPE_DRIFT")
+        def source_keys(obj):
+            families = obj["cross_radar_handoff"].get(shadow.KEY, {}).get("families", {})
+            return {k for f in families.values() for k in f["pending"]} | {
+                k for f in families.values() for e in f["episodes"].values() for k in e["rows"]}
+        added = source_keys(projected) - source_keys(old)
+        state = projected["cross_radar_handoff"].get(shadow.KEY, {})
+        info = {"batch_sha": batch["batch_sha256"], "checkpoint_rev": rev,
+                "source_rows": len(rows), "new_source_rows": len(added),
+                "active_families": sum(bool(f["active"]) for f in state.get("families", {}).values()),
+                "engine_dropbox_parity": True, "trade_authorized": False,
+                "economic_review_completed": False, "notification_delivered": False,
+                "persisted": False, "changed": projected != old}
+        if projected == old:
+            return dict(info, status="NO_CHANGE_VERIFIED")
+        if not commit:
+            return dict(info, status="PREVIEW_ONLY")
+        payload = json.dumps(projected, ensure_ascii=False, separators=(",", ":")) + "\n"
+        data = payload.encode()
+        # Verify freshness again just before the existing fenced writer.
+        shadow.select(batch, clock())
+        _event_replace_engine(engine, original, data)
+        upload_error = None
+        try:
+            result = svc.upload_text(CHECKPOINT, payload, expected_rev=rev)
+        except Exception as exc:
+            upload_error = type(exc).__name__
+            result = {}
+        # Readback handles a lost upload response without a second write.
+        # A verified unchanged remote allows rollback of our exact local bytes only.
+        back, after = svc.download_text(CHECKPOINT)
+        after_rev = after.get("rev")
+        if back == raw and after_rev == rev and upload_error:
+            _event_replace_engine(engine, data, original)
+            raise RuntimeError("EVENT_UPLOAD_FAILED_ROLLED_BACK:" + upload_error)
+        if (back != payload or not isinstance(after_rev, str) or after_rev == rev
+                or (result.get("rev") and result["rev"] != after_rev) or engine.read_bytes() != data):
+            raise RuntimeError("EVENT_RECONCILIATION_REQUIRED_NO_RETRY")
+        verified_at = clock()
+        ages = [(shadow.stamp(verified_at) - shadow.stamp(r["first_seen_at"])).total_seconds()
+                for r in rows if r["source_key"] in added]
+        return dict(info, status="SHADOW_PERSISTED_READBACK_VERIFIED",
+                    checkpoint_rev=after_rev, persisted=True,
+                    persisted_at=verified_at, checkpoint_sha256=hashlib.sha256(data).hexdigest(),
+                    intake_latency_seconds=ages,
+                    upload_response_uncertain=bool(upload_error))
+
+def run_event_watch_shadow(*, commit=False, expected_batch_sha=None):
+    """Fixed source and destination; no arbitrary path or trade parameters."""
+    from pathlib import Path
+    from vps_dropbox import DropboxService
+    batch = json.loads(Path(EVENT_BATCH).read_bytes())
+    if commit and not expected_batch_sha:
+        raise ValueError("EVENT_EXPECTED_BATCH_REQUIRED")
+    if expected_batch_sha and batch.get("batch_sha256") != expected_batch_sha:
+        raise ValueError("EVENT_BATCH_CHANGED")
+    info = event_watch_transaction(DropboxService(), batch, EVENT_ENGINE, commit=commit)
+    print(json.dumps(info, ensure_ascii=False))
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--live", action="store_true", help="run existing source+checkpoint synchronization")
     p.add_argument("--sync-reverse", action="store_true",
                    help="Opportunity owner only: bounded latest-session price reverse intake")
     p.add_argument("--quick-sources", action="store_true", help="prepare bounded primary-source extracts for the existing owner")
+    p.add_argument("--event-watch-preview", action="store_true", help="read-only event-watch transaction preview")
+    p.add_argument("--event-watch-shadow", action="store_true", help="existing-owner research-only CAS intake")
+    p.add_argument("--event-watch-batch-sha", help="exact source batch fence")
     args = p.parse_args()
+    if args.event_watch_batch_sha and not (args.event_watch_preview or args.event_watch_shadow):
+        p.error("event-watch batch fence requires event-watch action")
+    if args.event_watch_preview or args.event_watch_shadow:
+        if args.event_watch_preview and args.event_watch_shadow or args.live or args.sync_reverse or args.quick_sources:
+            p.error("event-watch action is exclusive")
+        return run_event_watch_shadow(commit=args.event_watch_shadow, expected_batch_sha=args.event_watch_batch_sha)
     if args.quick_sources:
         if not args.live or args.sync_reverse:
             p.error("--quick-sources requires --live without --sync-reverse")
