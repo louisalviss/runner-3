@@ -71,7 +71,7 @@ def select(batch, as_of, *, replay_cutoff=None):
             continue
         if not pub <= first <= min(cutoff, generated):
             continue
-        if cutoff - pub > TTL or cutoff - first > TTL:
+        if cutoff - pub >= TTL or cutoff - first >= TTL:
             continue
         k, title = r.get("key"), r.get("title")
         if not isinstance(k, str) or not re.fullmatch(r"[a-f0-9]{64}", k) or not isinstance(title, str):
@@ -160,7 +160,7 @@ def project(checkpoint, rows, observed_at, *, replay=False, replay_cutoff=None):
         # All prior source identities remain immutable, including expired and pending.
         if k in f["pending"] or any(k in e["rows"] for e in f["episodes"].values()):
             continue
-        if clock - stamp(r["published_at"]) > TTL:
+        if clock - stamp(r["published_at"]) >= TTL:
             continue
         if not f["episodes"]:
             start_episode(f, r, clock, "DISCOVERY:" + k[:24])
