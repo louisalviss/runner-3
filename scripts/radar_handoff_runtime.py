@@ -761,11 +761,15 @@ def event_watch_transaction(svc, batch, engine_path, *, now_fn=None, commit=Fals
                     intake_latency_seconds=ages,
                     upload_response_uncertain=bool(upload_error))
 
-def run_event_watch_shadow(*, commit=False):
+def run_event_watch_shadow(*, commit=False, expected_batch_sha=None):
     """Fixed source and destination; no arbitrary path or trade parameters."""
     from pathlib import Path
     from vps_dropbox import DropboxService
     batch = json.loads(Path(EVENT_BATCH).read_bytes())
+    if commit and not expected_batch_sha:
+        raise ValueError("EVENT_EXPECTED_BATCH_REQUIRED")
+    if expected_batch_sha and batch.get("batch_sha256") != expected_batch_sha:
+        raise ValueError("EVENT_BATCH_CHANGED")
     info = event_watch_transaction(DropboxService(), batch, EVENT_ENGINE, commit=commit)
     print(json.dumps(info, ensure_ascii=False))
     return 0
@@ -779,11 +783,14 @@ def main():
     p.add_argument("--quick-sources", action="store_true", help="prepare bounded primary-source extracts for the existing owner")
     p.add_argument("--event-watch-preview", action="store_true", help="read-only event-watch transaction preview")
     p.add_argument("--event-watch-shadow", action="store_true", help="existing-owner research-only CAS intake")
+    p.add_argument("--event-watch-batch-sha", help="exact source batch fence")
     args = p.parse_args()
+    if args.event_watch_batch_sha and not (args.event_watch_preview or args.event_watch_shadow):
+        p.error("event-watch batch fence requires event-watch action")
     if args.event_watch_preview or args.event_watch_shadow:
         if args.event_watch_preview and args.event_watch_shadow or args.live or args.sync_reverse or args.quick_sources:
             p.error("event-watch action is exclusive")
-        return run_event_watch_shadow(commit=args.event_watch_shadow)
+        return run_event_watch_shadow(commit=args.event_watch_shadow, expected_batch_sha=args.event_watch_batch_sha)
     if args.quick_sources:
         if not args.live or args.sync_reverse:
             p.error("--quick-sources requires --live without --sync-reverse")
