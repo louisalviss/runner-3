@@ -1,47 +1,43 @@
 {
-  "generated_at": "2026-12-10T20:04:42.905069+00:00",
-  "status": "BLOCKED",
-  "render_allowed": false,
+  "generated_at": "2026-12-10T20:17:26.454946+00:00",
+  "status": "READY",
+  "render_allowed": true,
   "full_quality": false,
-  "blocking_reasons": [
-    "trends_not_healthy_fresh_top10",
-    "f33_not_full_healthy_fresh",
-    "forum_signal_not_usable_fresh"
-  ],
+  "blocking_reasons": [],
   "target_vietnam_date": "2026-12-11",
   "inputs": {
     "trends": {
       "path": "trends_vn_latest.json",
-      "ok": false,
+      "ok": true,
       "status": "HEALTHY",
-      "captured_at": "2026-12-10T09:25:03.003447+00:00",
-      "age_minutes": 639.7,
+      "captured_at": "2026-12-10T20:17:07.675379+00:00",
+      "age_minutes": 0.3,
       "top10_count": 10
     },
     "f33": {
       "path": "voz_f33_latest.json",
-      "vietnam_date": "2026-12-10",
-      "ok": false,
+      "vietnam_date": "2026-12-11",
+      "ok": true,
       "status": "HEALTHY",
-      "generated_at": "2026-12-10T05:58:07.296Z",
-      "age_minutes": 846.6,
-      "run_id": 48483354955,
-      "artifact_id": 16370943959,
-      "threads_discovered": 20,
-      "expected_pages_total": 55,
-      "fetched_pages_total": 55,
+      "generated_at": "2026-12-10T20:06:41.743Z",
+      "age_minutes": 10.7,
+      "run_id": 48635690580,
+      "artifact_id": 16449703450,
+      "threads_discovered": 17,
+      "expected_pages_total": 71,
+      "fetched_pages_total": 71,
       "missing_pages_total": 0,
-      "posts_total": 745
+      "posts_total": 1164
     },
     "forum_signal": {
       "path": "forum_signal_latest.json",
-      "ok": false,
-      "status": "FAILED",
-      "generated_at": "2026-12-10T20:04:25.079Z",
-      "age_minutes": 0.3,
-      "run_id": 48635535035,
-      "artifact_id": 0,
-      "crawl_outcome": "skipped"
+      "ok": true,
+      "status": "DEGRADED",
+      "generated_at": "2026-12-10T20:13:02.829Z",
+      "age_minutes": 4.4,
+      "run_id": 48635700797,
+      "artifact_id": 16450004523,
+      "crawl_outcome": "success"
     }
   }
 }
