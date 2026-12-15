@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.2",
+  "target_date": "2026-12-15",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "selection_policy": "latest_valid_snapshot_semantically_belonging_to_target_date",
+  "recovery_policy": "current_pointer_plus_pointer_and_dated_git_history",
+  "close_policy": {
+    "trends_min_local_hour": 20,
+    "f33_min_local_hour": 19,
+    "f33_after_midnight_grace_hours": 3,
+    "forum_min_local_hour": 20
+  },
+  "status": "READY",
+  "render_allowed": true,
+  "full_quality": true,
+  "close_quality": false,
+  "blocking_reasons": [],
+  "inputs": {
+    "trends": {
+      "path": "trends_vn_history/2026-12-15.json",
+      "present": true,
+      "sha256": "6e75ed0613f381b0d4557e32a8f0997904f95b437368b9e3eb037ace315b5a59",
+      "status": "HEALTHY",
+      "vietnam_date": "2026-12-15",
+      "captured_at": "2026-12-15T10:52:59.799500+00:00",
+      "top10_count": 10
+    },
+    "f33": {
+      "path": "voz_f33_history/2026-12-15.json",
+      "present": true,
+      "sha256": "c086eca92e8684b59f56b14b77cef0908cae221b678871b4803f215da6992562",
+      "status": "HEALTHY",
+      "vietnam_date": "2026-12-15",
+      "generated_at": "2026-12-15T12:13:41.847Z",
+      "run_id": 49537039198,
+      "artifact_id": 16879025300,
+      "threads_discovered": 17,
+      "expected_pages_total": 80,
+      "fetched_pages_total": 80,
+      "missing_pages_total": 0,
+      "posts_total": 1266,
+      "target_date_source": "workflow_dispatch_input"
+    },
+    "forum_signal": {
+      "path": "forum_signal_history/2026-12-15.json",
+      "present": true,
+      "sha256": "db29e4e3092ca2e6e2f2c8c4e8fe97b038404873cf47b15cd6bbdbf284e8d4fd",
+      "status": "DEGRADED",
+      "vietnam_date": "2026-12-15",
+      "generated_at": "2026-12-15T10:59:44.503Z",
+      "run_id": 49523169044,
+      "artifact_id": 16871026578,
+      "posts_total": 857,
+      "crawl_outcome": "success"
+    }
+  }
+}
