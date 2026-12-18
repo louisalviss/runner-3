@@ -10,37 +10,47 @@
     "f33_after_midnight_grace_hours": 3,
     "forum_min_local_hour": 20
   },
-  "status": "BLOCKED",
-  "render_allowed": false,
-  "full_quality": false,
-  "close_quality": false,
-  "blocking_reasons": [
-    "f33_history_missing"
-  ],
+  "status": "READY",
+  "render_allowed": true,
+  "full_quality": true,
+  "close_quality": true,
+  "blocking_reasons": [],
   "inputs": {
     "trends": {
       "path": "trends_vn_history/2026-12-18.json",
       "present": true,
-      "sha256": "2bd5b349bf56b75a35af271d5e5170b2965b76eefe0dd8f3fc4b9cbf4008fb14",
+      "sha256": "8e5c0d893b8b5578f4636bd9ada350c8923a13077379e2b1a906e68e31c0f760",
       "status": "HEALTHY",
       "vietnam_date": "2026-12-18",
-      "captured_at": "2026-12-17T18:40:37.960499+00:00",
+      "captured_at": "2026-12-18T14:26:14.336050+00:00",
       "top10_count": 10
     },
     "f33": {
       "path": "voz_f33_history/2026-12-18.json",
-      "present": false
+      "present": true,
+      "sha256": "a0f0bcf4a2a68299c3535ed6d5ad472f7a7ae74bc9fc83d78875992c11b7922d",
+      "status": "HEALTHY",
+      "vietnam_date": "2026-12-18",
+      "generated_at": "2026-12-18T18:10:15.968Z",
+      "run_id": 50357026947,
+      "artifact_id": 17253836832,
+      "threads_discovered": 15,
+      "expected_pages_total": 76,
+      "fetched_pages_total": 76,
+      "missing_pages_total": 0,
+      "posts_total": 1251,
+      "target_date_source": "scheduled_occurrence_after_midnight_grace"
     },
     "forum_signal": {
       "path": "forum_signal_history/2026-12-18.json",
       "present": true,
-      "sha256": "f6333463fcace931c10296a765c31b239cc3a8f5f9594c77d4d98b75c77ddd6a",
+      "sha256": "dd8aadb82166a2723d620946b878c9f3cad3194812a9e81074ff1406d191f6c2",
       "status": "DEGRADED",
       "vietnam_date": "2026-12-18",
-      "generated_at": "2026-12-17T18:41:52.121Z",
-      "run_id": 50127721060,
-      "artifact_id": 17152510152,
-      "posts_total": 835,
+      "generated_at": "2026-12-18T14:23:25.345Z",
+      "run_id": 50313351997,
+      "artifact_id": 17233229910,
+      "posts_total": 859,
       "crawl_outcome": "success"
     }
   }

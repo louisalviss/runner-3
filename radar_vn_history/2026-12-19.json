@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.2",
+  "target_date": "2026-12-19",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "selection_policy": "latest_valid_snapshot_semantically_belonging_to_target_date",
+  "recovery_policy": "current_pointer_plus_pointer_and_dated_git_history",
+  "close_policy": {
+    "trends_min_local_hour": 20,
+    "f33_min_local_hour": 19,
+    "f33_after_midnight_grace_hours": 3,
+    "forum_min_local_hour": 20
+  },
+  "status": "BLOCKED",
+  "render_allowed": false,
+  "full_quality": false,
+  "close_quality": false,
+  "blocking_reasons": [
+    "trends_history_missing",
+    "f33_not_healthy",
+    "f33_pages_incomplete",
+    "f33_missing_pages",
+    "f33_no_threads",
+    "f33_artifact_missing",
+    "f33_target_date_outside_grace",
+    "forum_history_missing"
+  ],
+  "inputs": {
+    "trends": {
+      "path": "trends_vn_history/2026-12-19.json",
+      "present": false
+    },
+    "f33": {
+      "path": "voz_f33_history/2026-12-19.json",
+      "present": true,
+      "sha256": "7f95f4363ab235da4996f54cec1bc589a1a4b8b043dda2f73a227007179b9d13",
+      "status": "FAILED",
+      "vietnam_date": "2026-12-19",
+      "generated_at": "2026-12-18T20:02:17.785Z",
+      "run_id": 50377435763,
+      "artifact_id": 0,
+      "threads_discovered": null,
+      "expected_pages_total": null,
+      "fetched_pages_total": null,
+      "missing_pages_total": null,
+      "posts_total": null,
+      "target_date_source": "workflow_dispatch_input"
+    },
+    "forum_signal": {
+      "path": "forum_signal_history/2026-12-19.json",
+      "present": false
+    }
+  }
+}
