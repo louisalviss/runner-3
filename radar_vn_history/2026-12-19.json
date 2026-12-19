@@ -15,39 +15,48 @@
   "full_quality": false,
   "close_quality": false,
   "blocking_reasons": [
-    "trends_history_missing",
     "f33_not_healthy",
     "f33_pages_incomplete",
     "f33_missing_pages",
-    "f33_no_threads",
-    "f33_artifact_missing",
-    "f33_target_date_outside_grace",
-    "forum_history_missing"
+    "f33_no_threads"
   ],
   "inputs": {
     "trends": {
       "path": "trends_vn_history/2026-12-19.json",
-      "present": false
+      "present": true,
+      "sha256": "dc273951d3457c9d89325810f68a4dfdce2b71a2418ddaa5451fb568cf7351cb",
+      "status": "HEALTHY",
+      "vietnam_date": "2026-12-19",
+      "captured_at": "2026-12-19T13:37:08.605853+00:00",
+      "top10_count": 10
     },
     "f33": {
       "path": "voz_f33_history/2026-12-19.json",
       "present": true,
-      "sha256": "7f95f4363ab235da4996f54cec1bc589a1a4b8b043dda2f73a227007179b9d13",
+      "sha256": "8f81cc4a093e3d3479755b79cf7721032444929fdda073d49783153c0fe50307",
       "status": "FAILED",
       "vietnam_date": "2026-12-19",
-      "generated_at": "2026-12-18T20:02:17.785Z",
-      "run_id": 50377435763,
-      "artifact_id": 0,
-      "threads_discovered": null,
+      "generated_at": "2026-12-19T19:17:18.660Z",
+      "run_id": 50528680393,
+      "artifact_id": 17326226535,
+      "threads_discovered": 0,
       "expected_pages_total": null,
       "fetched_pages_total": null,
       "missing_pages_total": null,
       "posts_total": null,
-      "target_date_source": "workflow_dispatch_input"
+      "target_date_source": "workflow_dispatch_input_after_midnight_grace"
     },
     "forum_signal": {
       "path": "forum_signal_history/2026-12-19.json",
-      "present": false
+      "present": true,
+      "sha256": "26eed7f2bc6febbc8784de0ed02b49f5ffc232e8516fc50514b6aef506b74f20",
+      "status": "DEGRADED",
+      "vietnam_date": "2026-12-19",
+      "generated_at": "2026-12-19T15:39:41.695Z",
+      "run_id": 50505499118,
+      "artifact_id": 17316762856,
+      "posts_total": 796,
+      "crawl_outcome": "success"
     }
   }
 }
