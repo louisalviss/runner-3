@@ -1,9 +1,9 @@
 {
   "schema_version": 2.0,
   "purpose": "Opportunity Radar V2 raw intake — MARKET_PRICING only; not a trade recommendation",
-  "generated_at": "2026-12-23T19:07:01.059343+07:00",
-  "source_session_date": "2026-12-22",
-  "expected_latest_completed_us_session": "2026-12-22",
+  "generated_at": "2026-12-24T10:11:33.068591+07:00",
+  "source_session_date": "2026-12-23",
+  "expected_latest_completed_us_session": "2026-12-23",
   "status": "DEGRADED",
   "reason_code": "INSUFFICIENT_FRESH_SESSION_COVERAGE",
   "complete": false,
@@ -15,200 +15,176 @@
     "returns_use_adjusted_close": true
   },
   "stats": {
-    "listed_securities": 13311,
-    "common_like_universe": 5722,
-    "snapshot_rows": 7036,
+    "listed_securities": 13304,
+    "common_like_universe": 5719,
+    "snapshot_rows": 7047,
     "snapshot_error": null,
-    "history_requested": 2646,
-    "history_returned": 2646,
+    "history_requested": 2573,
+    "history_returned": 2573,
     "history_coverage": 1.0,
-    "fresh_history_coverage": 0.0026455026455026454,
-    "stale_history_suppressed": 2639,
+    "fresh_history_coverage": 0.5825884181888845,
+    "stale_history_suppressed": 1074,
     "freshness_recovery": {
-      "stale_before_retry": 2639,
-      "retry_attempted": 63,
+      "stale_before_retry": 1074,
+      "retry_attempted": 62,
       "retry_recovered": 0,
       "retry_errors": 0,
-      "retry_unattempted": 2576,
+      "retry_unattempted": 1012,
       "retry_source": "YAHOO_EXPLICIT_WINDOW_SERIAL",
       "independent_snapshot_shocks_unverified": [
         {
-          "symbol": "CARS",
-          "pctchange": 31.956,
+          "symbol": "FRMI",
+          "pctchange": 19.786,
           "verification": "UNVERIFIED_SNAPSHOT_ONLY",
           "action": "NO_SIGNAL"
         },
         {
-          "symbol": "LIS",
-          "pctchange": -26.727,
+          "symbol": "CTY",
+          "pctchange": -15.973,
           "verification": "UNVERIFIED_SNAPSHOT_ONLY",
           "action": "NO_SIGNAL"
         },
         {
-          "symbol": "LYNX",
-          "pctchange": 15.675,
-          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-          "action": "NO_SIGNAL"
-        },
-        {
-          "symbol": "AXTI",
-          "pctchange": -15.037,
-          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-          "action": "NO_SIGNAL"
-        },
-        {
-          "symbol": "ASST",
-          "pctchange": 14.894,
-          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-          "action": "NO_SIGNAL"
-        },
-        {
-          "symbol": "ANGX",
+          "symbol": "CRML",
           "pctchange": 14.286,
           "verification": "UNVERIFIED_SNAPSHOT_ONLY",
           "action": "NO_SIGNAL"
         },
         {
-          "symbol": "CDNS",
-          "pctchange": -13.864,
-          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-          "action": "NO_SIGNAL"
-        },
-        {
-          "symbol": "IAM",
-          "pctchange": -13.625,
-          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-          "action": "NO_SIGNAL"
-        },
-        {
-          "symbol": "HAWK",
-          "pctchange": 12.69,
-          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-          "action": "NO_SIGNAL"
-        },
-        {
-          "symbol": "LEGN",
-          "pctchange": -12.135,
-          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-          "action": "NO_SIGNAL"
-        },
-        {
-          "symbol": "REF",
-          "pctchange": -11.956,
-          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-          "action": "NO_SIGNAL"
-        },
-        {
-          "symbol": "BAND",
-          "pctchange": 11.918,
-          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-          "action": "NO_SIGNAL"
-        },
-        {
-          "symbol": "LAES",
-          "pctchange": -11.186,
-          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-          "action": "NO_SIGNAL"
-        },
-        {
-          "symbol": "ETRA",
-          "pctchange": -11.176,
-          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-          "action": "NO_SIGNAL"
-        },
-        {
-          "symbol": "XTND",
-          "pctchange": 11.027,
-          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-          "action": "NO_SIGNAL"
-        },
-        {
-          "symbol": "RGTI",
-          "pctchange": -10.876,
-          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-          "action": "NO_SIGNAL"
-        },
-        {
-          "symbol": "SNPS",
-          "pctchange": -10.68,
-          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-          "action": "NO_SIGNAL"
-        },
-        {
-          "symbol": "SMWB",
-          "pctchange": 10.66,
-          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-          "action": "NO_SIGNAL"
-        },
-        {
-          "symbol": "QBTS",
-          "pctchange": -10.582,
+          "symbol": "PSIX",
+          "pctchange": 13.297,
           "verification": "UNVERIFIED_SNAPSHOT_ONLY",
           "action": "NO_SIGNAL"
         },
         {
           "symbol": "DJT",
-          "pctchange": -10.37,
+          "pctchange": -12.397,
           "verification": "UNVERIFIED_SNAPSHOT_ONLY",
           "action": "NO_SIGNAL"
         },
         {
-          "symbol": "AOSL",
-          "pctchange": -10.299,
+          "symbol": "EOSE",
+          "pctchange": 12.214,
           "verification": "UNVERIFIED_SNAPSHOT_ONLY",
           "action": "NO_SIGNAL"
         },
         {
-          "symbol": "CAMT",
-          "pctchange": -10.191,
+          "symbol": "NUAI",
+          "pctchange": 11.937,
           "verification": "UNVERIFIED_SNAPSHOT_ONLY",
           "action": "NO_SIGNAL"
         },
         {
-          "symbol": "PDFS",
-          "pctchange": -10.024,
+          "symbol": "ANT",
+          "pctchange": 10.925,
           "verification": "UNVERIFIED_SNAPSHOT_ONLY",
           "action": "NO_SIGNAL"
         },
         {
-          "symbol": "AEHR",
-          "pctchange": -9.962,
+          "symbol": "ALM",
+          "pctchange": 10.299,
           "verification": "UNVERIFIED_SNAPSHOT_ONLY",
           "action": "NO_SIGNAL"
         },
         {
-          "symbol": "NRGV",
-          "pctchange": 9.904,
+          "symbol": "XTND",
+          "pctchange": -9.722,
           "verification": "UNVERIFIED_SNAPSHOT_ONLY",
           "action": "NO_SIGNAL"
         },
         {
-          "symbol": "VVVV",
-          "pctchange": 9.547,
+          "symbol": "ELMT",
+          "pctchange": 9.023,
           "verification": "UNVERIFIED_SNAPSHOT_ONLY",
           "action": "NO_SIGNAL"
         },
         {
-          "symbol": "CBRS",
-          "pctchange": -9.542,
+          "symbol": "IAM",
+          "pctchange": 8.698,
           "verification": "UNVERIFIED_SNAPSHOT_ONLY",
           "action": "NO_SIGNAL"
         },
         {
-          "symbol": "CIFR",
-          "pctchange": -9.524,
+          "symbol": "TIGR",
+          "pctchange": -8.647,
           "verification": "UNVERIFIED_SNAPSHOT_ONLY",
           "action": "NO_SIGNAL"
         },
         {
-          "symbol": "ELF",
-          "pctchange": -9.401,
+          "symbol": "BAND",
+          "pctchange": -8.62,
           "verification": "UNVERIFIED_SNAPSHOT_ONLY",
           "action": "NO_SIGNAL"
         },
         {
-          "symbol": "TWST",
-          "pctchange": -9.315,
+          "symbol": "APLD",
+          "pctchange": 8.427,
+          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
+          "action": "NO_SIGNAL"
+        },
+        {
+          "symbol": "BHF",
+          "pctchange": 8.288,
+          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
+          "action": "NO_SIGNAL"
+        },
+        {
+          "symbol": "AGLT",
+          "pctchange": -8.091,
+          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
+          "action": "NO_SIGNAL"
+        },
+        {
+          "symbol": "CBIO",
+          "pctchange": -7.898,
+          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
+          "action": "NO_SIGNAL"
+        },
+        {
+          "symbol": "ABVX",
+          "pctchange": 7.754,
+          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
+          "action": "NO_SIGNAL"
+        },
+        {
+          "symbol": "ERAS",
+          "pctchange": 7.735,
+          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
+          "action": "NO_SIGNAL"
+        },
+        {
+          "symbol": "NXDR",
+          "pctchange": -7.666,
+          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
+          "action": "NO_SIGNAL"
+        },
+        {
+          "symbol": "VERA",
+          "pctchange": 7.633,
+          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
+          "action": "NO_SIGNAL"
+        },
+        {
+          "symbol": "AVEX",
+          "pctchange": -7.583,
+          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
+          "action": "NO_SIGNAL"
+        },
+        {
+          "symbol": "LAES",
+          "pctchange": -7.252,
+          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
+          "action": "NO_SIGNAL"
+        },
+        {
+          "symbol": "WING",
+          "pctchange": 7.154,
+          "verification": "UNVERIFIED_SNAPSHOT_ONLY",
+          "action": "NO_SIGNAL"
+        },
+        {
+          "symbol": "BRVE",
+          "pctchange": -7.046,
           "verification": "UNVERIFIED_SNAPSHOT_ONLY",
           "action": "NO_SIGNAL"
         }
@@ -216,65 +192,45 @@
       "wide_retry_skipped_reason": "LOW_PROBE_RECOVERY",
       "nasdaq_raw_shock_probe": {
         "source": "NASDAQ_PUBLIC_HISTORICAL_RAW_OHLC",
-        "source_session_date": "2026-12-22",
+        "source_session_date": "2026-12-23",
         "policy": "DIAGNOSTIC_ONLY_NOT_ADJUSTED_NO_SIGNALS_NO_COVERAGE_CREDIT",
         "requested": 20,
         "confirmed_raw_moves": [],
         "unverified": [
           {
-            "symbol": "CARS",
+            "symbol": "FRMI",
             "reason": "FETCH_OR_PARSE_ReadTimeout"
           },
           {
-            "symbol": "LIS",
+            "symbol": "CTY",
             "reason": "FETCH_OR_PARSE_ReadTimeout"
           },
           {
-            "symbol": "LYNX",
+            "symbol": "CRML",
             "reason": "FETCH_OR_PARSE_ReadTimeout"
           },
           {
-            "symbol": "AXTI",
+            "symbol": "PSIX",
             "reason": "FETCH_OR_PARSE_ReadTimeout"
           },
           {
-            "symbol": "ASST",
+            "symbol": "DJT",
             "reason": "FETCH_OR_PARSE_ReadTimeout"
           },
           {
-            "symbol": "ANGX",
+            "symbol": "EOSE",
             "reason": "FETCH_OR_PARSE_ReadTimeout"
           },
           {
-            "symbol": "CDNS",
+            "symbol": "NUAI",
             "reason": "FETCH_OR_PARSE_ReadTimeout"
           },
           {
-            "symbol": "IAM",
+            "symbol": "ANT",
             "reason": "FETCH_OR_PARSE_ReadTimeout"
           },
           {
-            "symbol": "HAWK",
-            "reason": "FETCH_OR_PARSE_ReadTimeout"
-          },
-          {
-            "symbol": "LEGN",
-            "reason": "FETCH_OR_PARSE_ReadTimeout"
-          },
-          {
-            "symbol": "REF",
-            "reason": "FETCH_OR_PARSE_ReadTimeout"
-          },
-          {
-            "symbol": "BAND",
-            "reason": "FETCH_OR_PARSE_ReadTimeout"
-          },
-          {
-            "symbol": "LAES",
-            "reason": "FETCH_OR_PARSE_ReadTimeout"
-          },
-          {
-            "symbol": "ETRA",
+            "symbol": "ALM",
             "reason": "FETCH_OR_PARSE_ReadTimeout"
           },
           {
@@ -282,38 +238,847 @@
             "reason": "FETCH_OR_PARSE_ReadTimeout"
           },
           {
-            "symbol": "RGTI",
+            "symbol": "ELMT",
             "reason": "FETCH_OR_PARSE_ReadTimeout"
           },
           {
-            "symbol": "SNPS",
+            "symbol": "IAM",
             "reason": "FETCH_OR_PARSE_ReadTimeout"
           },
           {
-            "symbol": "SMWB",
+            "symbol": "TIGR",
             "reason": "FETCH_OR_PARSE_ReadTimeout"
           },
           {
-            "symbol": "QBTS",
+            "symbol": "BAND",
             "reason": "FETCH_OR_PARSE_ReadTimeout"
           },
           {
-            "symbol": "DJT",
+            "symbol": "APLD",
+            "reason": "FETCH_OR_PARSE_ReadTimeout"
+          },
+          {
+            "symbol": "BHF",
+            "reason": "FETCH_OR_PARSE_ReadTimeout"
+          },
+          {
+            "symbol": "AGLT",
+            "reason": "FETCH_OR_PARSE_ReadTimeout"
+          },
+          {
+            "symbol": "CBIO",
+            "reason": "FETCH_OR_PARSE_ReadTimeout"
+          },
+          {
+            "symbol": "ABVX",
+            "reason": "FETCH_OR_PARSE_ReadTimeout"
+          },
+          {
+            "symbol": "ERAS",
             "reason": "FETCH_OR_PARSE_ReadTimeout"
           }
         ],
         "errors": 20
       }
     },
-    "signal_count": 0,
-    "volume_confirmed": 0,
+    "signal_count": 16,
+    "volume_confirmed": 6,
     "corporate_action_suppressed": 0,
     "corporate_action_unverified_suppressed": 0,
-    "early_watch": 0,
+    "early_watch": 4,
     "continuation": 0,
     "early_watch_carried": 0,
-    "early_watch_emitted": 0,
-    "raw_anomaly_emitted": 0
+    "early_watch_emitted": 4,
+    "raw_anomaly_emitted": 12
   },
-  "signals": []
+  "signals": [
+    {
+      "intake_id": "PRICE|HUBG|2026-12-23|1D_SHOCK+SECTOR_UNDERPERFORM",
+      "event_key": "PRICE|HUBG|2026-12-24",
+      "input_lane": "MARKET_PRICING",
+      "discovery_channel": "Runner3 Opportunity Radar Market Scanner",
+      "verification": "MARKET_DATA_VERIFIED",
+      "event_economic_change": "HUBG triggered market-pricing anomaly: 1D_SHOCK, SECTOR_UNDERPERFORM",
+      "measurable_variable": "",
+      "first_order_impact": "",
+      "second_order_lead": "",
+      "affected_assets": "HUBG",
+      "market_reaction": "adjusted 1D -11.59%; raw 1D -11.59%; adjusted 5D -6.54%; sector-relative 5D -10.78pp; volume 4.56x 20D; price 18.16",
+      "mispricing_hypothesis": "",
+      "route_engine": "Shock / Narrative Mispricing",
+      "lead_decision": "",
+      "last_checked": "2026-12-24T10:11:33.068591+07:00",
+      "source": {
+        "symbol": "HUBG",
+        "name": "Hub Group Inc. Class A Common Stock",
+        "exchange": "NASDAQ",
+        "sector": "Industrials",
+        "industry": "Integrated Freight & Logistics",
+        "market_cap": 1110547742.0,
+        "market_cap_for_valuation_usd": null,
+        "market_cap_valuation_status": "VENDOR_ASOF_AND_SHARE_BASIS_UNVERIFIED",
+        "market_cap_quote_date_verified": false,
+        "snapshot_vs_completed_close_gap_pct": 8.402416984409911e-07,
+        "price": 18.15999984741211,
+        "adjusted_price": 18.15999984741211,
+        "ret_1d_pct": -11.587151713883603,
+        "raw_ret_1d_pct": -11.587151713883603,
+        "adjustment_gap_1d_pp": 0.0,
+        "adjustment_verified": true,
+        "raw_priority": 73.0,
+        "raw_triggers": [
+          "1D_SHOCK",
+          "SECTOR_UNDERPERFORM"
+        ],
+        "volume_confirmation": true,
+        "last_date": "2026-12-23",
+        "discovery_state": "RAW_ANOMALY",
+        "earliest_detected_at": "2026-12-24T09:56:55.813049+07:00",
+        "earliest_detected_price": 18.15999984741211,
+        "ttl_completed_sessions": null,
+        "continuation_candidate": false,
+        "continuation_requires_catalyst_match": false,
+        "catalyst_key_status": "UNRESOLVED_PRICING_ONLY",
+        "buy_gate_eligible": null
+      }
+    },
+    {
+      "intake_id": "PRICE|TRLN|2026-12-23|5D_SHOCK+SECTOR_UNDERPERFORM",
+      "event_key": "PRICE|TRLN|2026-12-24",
+      "input_lane": "MARKET_PRICING",
+      "discovery_channel": "Runner3 Opportunity Radar Market Scanner",
+      "verification": "MARKET_DATA_VERIFIED",
+      "event_economic_change": "TRLN triggered market-pricing anomaly: 5D_SHOCK, SECTOR_UNDERPERFORM",
+      "measurable_variable": "",
+      "first_order_impact": "",
+      "second_order_lead": "",
+      "affected_assets": "TRLN",
+      "market_reaction": "adjusted 1D -4.05%; raw 1D -4.05%; adjusted 5D -20.84%; sector-relative 5D -25.09pp; volume 1.56x 20D; price 23.47",
+      "mispricing_hypothesis": "",
+      "route_engine": "Shock / Narrative Mispricing",
+      "lead_decision": "",
+      "last_checked": "2026-12-24T10:11:33.068591+07:00",
+      "source": {
+        "symbol": "TRLN",
+        "name": "Treeline Biosciences Inc. Common Stock",
+        "exchange": "NASDAQ",
+        "sector": "Industrials",
+        "industry": "Biotechnology: Laboratory Analytical Instruments",
+        "market_cap": 1540664680.0,
+        "market_cap_for_valuation_usd": null,
+        "market_cap_valuation_status": "VENDOR_ASOF_AND_SHARE_BASIS_UNVERIFIED",
+        "market_cap_quote_date_verified": false,
+        "snapshot_vs_completed_close_gap_pct": 2.9256307154668093e-06,
+        "price": 23.469999313354492,
+        "adjusted_price": 23.469999313354492,
+        "ret_1d_pct": -4.047423582066367,
+        "raw_ret_1d_pct": -4.047423582066367,
+        "adjustment_gap_1d_pp": 0.0,
+        "adjustment_verified": true,
+        "raw_priority": 72.0,
+        "raw_triggers": [
+          "5D_SHOCK",
+          "SECTOR_UNDERPERFORM"
+        ],
+        "volume_confirmation": true,
+        "last_date": "2026-12-23",
+        "discovery_state": "RAW_ANOMALY",
+        "earliest_detected_at": "2026-12-24T09:56:55.813049+07:00",
+        "earliest_detected_price": 23.469999313354492,
+        "ttl_completed_sessions": null,
+        "continuation_candidate": false,
+        "continuation_requires_catalyst_match": false,
+        "catalyst_key_status": "UNRESOLVED_PRICING_ONLY",
+        "buy_gate_eligible": null
+      }
+    },
+    {
+      "intake_id": "PRICE|UUUU|2026-12-23|EARLY_WATCH_PRICE",
+      "event_key": "PRICE|UUUU|2026-12-24",
+      "input_lane": "MARKET_PRICING",
+      "discovery_channel": "Runner3 Opportunity Radar Market Scanner",
+      "verification": "MARKET_DATA_VERIFIED",
+      "event_economic_change": "UUUU triggered market-pricing anomaly: EARLY_WATCH_PRICE",
+      "measurable_variable": "",
+      "first_order_impact": "",
+      "second_order_lead": "",
+      "affected_assets": "UUUU",
+      "market_reaction": "adjusted 1D 7.55%; raw 1D 7.55%; adjusted 5D 27.43%; sector-relative 5D 23.19pp; volume 3.74x 20D; price 6.55",
+      "mispricing_hypothesis": "",
+      "route_engine": "Shock / Narrative Mispricing",
+      "lead_decision": "",
+      "last_checked": "2026-12-24T10:11:33.068591+07:00",
+      "source": {
+        "symbol": "UUUU",
+        "name": "Energy Fuels Inc Ordinary Shares (Canada)",
+        "exchange": "AMEX",
+        "sector": "Industrials",
+        "industry": "Mining & Quarrying of Nonmetallic Minerals (No Fuels)",
+        "market_cap": 1734623400.0,
+        "market_cap_for_valuation_usd": null,
+        "market_cap_valuation_status": "VENDOR_ASOF_AND_SHARE_BASIS_UNVERIFIED",
+        "market_cap_quote_date_verified": false,
+        "snapshot_vs_completed_close_gap_pct": -2.9119825661894083e-06,
+        "price": 6.550000190734863,
+        "adjusted_price": 6.550000190734863,
+        "ret_1d_pct": 7.55336661118966,
+        "raw_ret_1d_pct": 7.55336661118966,
+        "adjustment_gap_1d_pp": 0.0,
+        "adjustment_verified": true,
+        "raw_priority": 62.2,
+        "raw_triggers": [
+          "EARLY_WATCH_PRICE"
+        ],
+        "volume_confirmation": true,
+        "last_date": "2026-12-23",
+        "discovery_state": "EARLY_WATCH",
+        "earliest_detected_at": "2026-12-24T09:56:55.813049+07:00",
+        "earliest_detected_price": 6.550000190734863,
+        "ttl_completed_sessions": 3,
+        "continuation_candidate": false,
+        "continuation_requires_catalyst_match": false,
+        "catalyst_key_status": "UNRESOLVED_PRICING_ONLY",
+        "buy_gate_eligible": false
+      }
+    },
+    {
+      "intake_id": "PRICE|SA|2026-12-23|EARLY_WATCH_PRICE",
+      "event_key": "PRICE|SA|2026-12-24",
+      "input_lane": "MARKET_PRICING",
+      "discovery_channel": "Runner3 Opportunity Radar Market Scanner",
+      "verification": "MARKET_DATA_VERIFIED",
+      "event_economic_change": "SA triggered market-pricing anomaly: EARLY_WATCH_PRICE",
+      "measurable_variable": "",
+      "first_order_impact": "",
+      "second_order_lead": "",
+      "affected_assets": "SA",
+      "market_reaction": "adjusted 1D 14.54%; raw 1D 14.54%; adjusted 5D 20.66%; sector-relative 5D 17.33pp; volume 2.79x 20D; price 24.65",
+      "mispricing_hypothesis": "",
+      "route_engine": "Shock / Narrative Mispricing",
+      "lead_decision": "",
+      "last_checked": "2026-12-24T10:11:33.068591+07:00",
+      "source": {
+        "symbol": "SA",
+        "name": "Seabridge Gold Inc. Common Shares New",
+        "exchange": "NYSE",
+        "sector": "Basic Materials",
+        "industry": "Precious Metals",
+        "market_cap": 2664168376.0,
+        "market_cap_for_valuation_usd": null,
+        "market_cap_valuation_status": "VENDOR_ASOF_AND_SHARE_BASIS_UNVERIFIED",
+        "market_cap_quote_date_verified": false,
+        "snapshot_vs_completed_close_gap_pct": 1.5475445369617091e-06,
+        "price": 24.649999618530273,
+        "adjusted_price": 24.649999618530273,
+        "ret_1d_pct": 14.54460545625782,
+        "raw_ret_1d_pct": 14.54460545625782,
+        "adjustment_gap_1d_pp": 0.0,
+        "adjustment_verified": true,
+        "raw_priority": 60.7,
+        "raw_triggers": [
+          "EARLY_WATCH_PRICE"
+        ],
+        "volume_confirmation": true,
+        "last_date": "2026-12-23",
+        "discovery_state": "EARLY_WATCH",
+        "earliest_detected_at": "2026-12-24T09:56:55.813049+07:00",
+        "earliest_detected_price": 24.649999618530273,
+        "ttl_completed_sessions": 3,
+        "continuation_candidate": false,
+        "continuation_requires_catalyst_match": false,
+        "catalyst_key_status": "UNRESOLVED_PRICING_ONLY",
+        "buy_gate_eligible": false
+      }
+    },
+    {
+      "intake_id": "PRICE|MDXG|2026-12-23|EARLY_WATCH_PRICE",
+      "event_key": "PRICE|MDXG|2026-12-24",
+      "input_lane": "MARKET_PRICING",
+      "discovery_channel": "Runner3 Opportunity Radar Market Scanner",
+      "verification": "MARKET_DATA_VERIFIED",
+      "event_economic_change": "MDXG triggered market-pricing anomaly: EARLY_WATCH_PRICE",
+      "measurable_variable": "",
+      "first_order_impact": "",
+      "second_order_lead": "",
+      "affected_assets": "MDXG",
+      "market_reaction": "adjusted 1D 19.86%; raw 1D 19.86%; adjusted 5D 17.45%; sector-relative 5D 15.33pp; volume 2.97x 20D; price 3.50",
+      "mispricing_hypothesis": "",
+      "route_engine": "Shock / Narrative Mispricing",
+      "lead_decision": "",
+      "last_checked": "2026-12-24T10:11:33.068591+07:00",
+      "source": {
+        "symbol": "MDXG",
+        "name": "MiMedx Group Inc Common Stock",
+        "exchange": "NASDAQ",
+        "sector": "Health Care",
+        "industry": "Medical/Dental Instruments",
+        "market_cap": 510739569.0,
+        "market_cap_for_valuation_usd": null,
+        "market_cap_valuation_status": "VENDOR_ASOF_AND_SHARE_BASIS_UNVERIFIED",
+        "market_cap_quote_date_verified": false,
+        "snapshot_vs_completed_close_gap_pct": 0.0,
+        "price": 3.5,
+        "adjusted_price": 3.5,
+        "ret_1d_pct": 19.863010566841787,
+        "raw_ret_1d_pct": 19.863010566841787,
+        "adjustment_gap_1d_pp": 0.0,
+        "adjustment_verified": true,
+        "raw_priority": 59.4,
+        "raw_triggers": [
+          "EARLY_WATCH_PRICE"
+        ],
+        "volume_confirmation": true,
+        "last_date": "2026-12-23",
+        "discovery_state": "EARLY_WATCH",
+        "earliest_detected_at": "2026-12-24T09:56:55.813049+07:00",
+        "earliest_detected_price": 3.5,
+        "ttl_completed_sessions": 3,
+        "continuation_candidate": false,
+        "continuation_requires_catalyst_match": false,
+        "catalyst_key_status": "UNRESOLVED_PRICING_ONLY",
+        "buy_gate_eligible": false
+      }
+    },
+    {
+      "intake_id": "PRICE|AVRX|2026-12-23|EARLY_WATCH_PRICE",
+      "event_key": "PRICE|AVRX|2026-12-24",
+      "input_lane": "MARKET_PRICING",
+      "discovery_channel": "Runner3 Opportunity Radar Market Scanner",
+      "verification": "MARKET_DATA_VERIFIED",
+      "event_economic_change": "AVRX triggered market-pricing anomaly: EARLY_WATCH_PRICE",
+      "measurable_variable": "",
+      "first_order_impact": "",
+      "second_order_lead": "",
+      "affected_assets": "AVRX",
+      "market_reaction": "adjusted 1D 4.40%; raw 1D 4.40%; adjusted 5D 11.49%; sector-relative 5D 9.37pp; volume 3.17x 20D; price 26.10",
+      "mispricing_hypothesis": "",
+      "route_engine": "Shock / Narrative Mispricing",
+      "lead_decision": "",
+      "last_checked": "2026-12-24T10:11:33.068591+07:00",
+      "source": {
+        "symbol": "AVRX",
+        "name": "Avere Therapeutics Inc. Common Stock",
+        "exchange": "NASDAQ",
+        "sector": "Health Care",
+        "industry": "Biotechnology: Pharmaceutical Preparations",
+        "market_cap": 3829427731.0,
+        "market_cap_for_valuation_usd": null,
+        "market_cap_valuation_status": "VENDOR_ASOF_AND_SHARE_BASIS_UNVERIFIED",
+        "market_cap_quote_date_verified": false,
+        "snapshot_vs_completed_close_gap_pct": -1.461569809624308e-06,
+        "price": 26.100000381469727,
+        "adjusted_price": 26.100000381469727,
+        "ret_1d_pct": 4.400001525878916,
+        "raw_ret_1d_pct": 4.400001525878916,
+        "adjustment_gap_1d_pp": 0.0,
+        "adjustment_verified": true,
+        "raw_priority": 52.3,
+        "raw_triggers": [
+          "EARLY_WATCH_PRICE"
+        ],
+        "volume_confirmation": true,
+        "last_date": "2026-12-23",
+        "discovery_state": "EARLY_WATCH",
+        "earliest_detected_at": "2026-12-24T09:56:55.813049+07:00",
+        "earliest_detected_price": 26.100000381469727,
+        "ttl_completed_sessions": 3,
+        "continuation_candidate": false,
+        "continuation_requires_catalyst_match": false,
+        "catalyst_key_status": "UNRESOLVED_PRICING_ONLY",
+        "buy_gate_eligible": false
+      }
+    },
+    {
+      "intake_id": "PRICE|PRGS|2026-12-23|5D_SHOCK+SECTOR_UNDERPERFORM",
+      "event_key": "PRICE|PRGS|2026-12-24",
+      "input_lane": "MARKET_PRICING",
+      "discovery_channel": "Runner3 Opportunity Radar Market Scanner",
+      "verification": "MARKET_DATA_VERIFIED",
+      "event_economic_change": "PRGS triggered market-pricing anomaly: 5D_SHOCK, SECTOR_UNDERPERFORM",
+      "measurable_variable": "",
+      "first_order_impact": "",
+      "second_order_lead": "",
+      "affected_assets": "PRGS",
+      "market_reaction": "adjusted 1D -2.78%; raw 1D -2.78%; adjusted 5D -18.72%; sector-relative 5D -22.09pp; volume 1.00x 20D; price 29.75",
+      "mispricing_hypothesis": "",
+      "route_engine": "Shock / Narrative Mispricing",
+      "lead_decision": "",
+      "last_checked": "2026-12-24T10:11:33.068591+07:00",
+      "source": {
+        "symbol": "PRGS",
+        "name": "Progress Software Corporation Common Stock (DE)",
+        "exchange": "NASDAQ",
+        "sector": "Technology",
+        "industry": "Computer Software: Prepackaged Software",
+        "market_cap": 1216007212.0,
+        "market_cap_for_valuation_usd": null,
+        "market_cap_valuation_status": "VENDOR_ASOF_AND_SHARE_BASIS_UNVERIFIED",
+        "market_cap_quote_date_verified": false,
+        "snapshot_vs_completed_close_gap_pct": 0.0,
+        "price": 29.75,
+        "adjusted_price": 29.75,
+        "ret_1d_pct": -2.7777789897821537,
+        "raw_ret_1d_pct": -2.7777789897821537,
+        "adjustment_gap_1d_pp": 0.0,
+        "adjustment_verified": true,
+        "raw_priority": 67.4,
+        "raw_triggers": [
+          "5D_SHOCK",
+          "SECTOR_UNDERPERFORM"
+        ],
+        "volume_confirmation": false,
+        "last_date": "2026-12-23",
+        "discovery_state": "RAW_ANOMALY",
+        "earliest_detected_at": "2026-12-24T09:56:55.813049+07:00",
+        "earliest_detected_price": 29.75,
+        "ttl_completed_sessions": null,
+        "continuation_candidate": false,
+        "continuation_requires_catalyst_match": false,
+        "catalyst_key_status": "UNRESOLVED_PRICING_ONLY",
+        "buy_gate_eligible": null
+      }
+    },
+    {
+      "intake_id": "PRICE|MLKN|2026-12-23|5D_SHOCK+SECTOR_UNDERPERFORM",
+      "event_key": "PRICE|MLKN|2026-12-24",
+      "input_lane": "MARKET_PRICING",
+      "discovery_channel": "Runner3 Opportunity Radar Market Scanner",
+      "verification": "MARKET_DATA_VERIFIED",
+      "event_economic_change": "MLKN triggered market-pricing anomaly: 5D_SHOCK, SECTOR_UNDERPERFORM",
+      "measurable_variable": "",
+      "first_order_impact": "",
+      "second_order_lead": "",
+      "affected_assets": "MLKN",
+      "market_reaction": "adjusted 1D 1.27%; raw 1D 1.27%; adjusted 5D -17.82%; sector-relative 5D -20.26pp; volume 0.97x 20D; price 13.60",
+      "mispricing_hypothesis": "",
+      "route_engine": "Shock / Narrative Mispricing",
+      "lead_decision": "",
+      "last_checked": "2026-12-24T10:11:33.068591+07:00",
+      "source": {
+        "symbol": "MLKN",
+        "name": "MillerKnoll Inc. Common Stock",
+        "exchange": "NASDAQ",
+        "sector": "Consumer Discretionary",
+        "industry": "Office Equipment/Supplies/Services",
+        "market_cap": 935677212.0,
+        "market_cap_for_valuation_usd": null,
+        "market_cap_valuation_status": "VENDOR_ASOF_AND_SHARE_BASIS_UNVERIFIED",
+        "market_cap_quote_date_verified": false,
+        "snapshot_vs_completed_close_gap_pct": -2.8049243816496983e-06,
+        "price": 13.600000381469727,
+        "adjusted_price": 13.600000381469727,
+        "ret_1d_pct": 1.2658233241322314,
+        "raw_ret_1d_pct": 1.2658233241322314,
+        "adjustment_gap_1d_pp": 0.0,
+        "adjustment_verified": true,
+        "raw_priority": 65.6,
+        "raw_triggers": [
+          "5D_SHOCK",
+          "SECTOR_UNDERPERFORM"
+        ],
+        "volume_confirmation": false,
+        "last_date": "2026-12-23",
+        "discovery_state": "RAW_ANOMALY",
+        "earliest_detected_at": "2026-12-24T09:56:55.813049+07:00",
+        "earliest_detected_price": 13.600000381469727,
+        "ttl_completed_sessions": null,
+        "continuation_candidate": false,
+        "continuation_requires_catalyst_match": false,
+        "catalyst_key_status": "UNRESOLVED_PRICING_ONLY",
+        "buy_gate_eligible": null
+      }
+    },
+    {
+      "intake_id": "PRICE|CDNS|2026-12-23|SECTOR_UNDERPERFORM",
+      "event_key": "PRICE|CDNS|2026-12-24",
+      "input_lane": "MARKET_PRICING",
+      "discovery_channel": "Runner3 Opportunity Radar Market Scanner",
+      "verification": "MARKET_DATA_VERIFIED",
+      "event_economic_change": "CDNS triggered market-pricing anomaly: SECTOR_UNDERPERFORM",
+      "measurable_variable": "",
+      "first_order_impact": "",
+      "second_order_lead": "",
+      "affected_assets": "CDNS",
+      "market_reaction": "adjusted 1D 0.35%; raw 1D 0.35%; adjusted 5D -9.29%; sector-relative 5D -12.67pp; volume 0.95x 20D; price 278.68",
+      "mispricing_hypothesis": "",
+      "route_engine": "Shock / Narrative Mispricing",
+      "lead_decision": "",
+      "last_checked": "2026-12-24T10:11:33.068591+07:00",
+      "source": {
+        "symbol": "CDNS",
+        "name": "Cadence Design Systems Inc. Common Stock",
+        "exchange": "NASDAQ",
+        "sector": "Technology",
+        "industry": "Computer Software: Prepackaged Software",
+        "market_cap": 76463939720.0,
+        "market_cap_for_valuation_usd": null,
+        "market_cap_valuation_status": "VENDOR_ASOF_AND_SHARE_BASIS_UNVERIFIED",
+        "market_cap_quote_date_verified": false,
+        "snapshot_vs_completed_close_gap_pct": 2.628182493857878e-06,
+        "price": 278.67999267578125,
+        "adjusted_price": 278.67999267578125,
+        "ret_1d_pct": 0.34928567590266635,
+        "raw_ret_1d_pct": 0.34928567590266635,
+        "adjustment_gap_1d_pp": 0.0,
+        "adjustment_verified": true,
+        "raw_priority": 60.9,
+        "raw_triggers": [
+          "SECTOR_UNDERPERFORM"
+        ],
+        "volume_confirmation": false,
+        "last_date": "2026-12-23",
+        "discovery_state": "RAW_ANOMALY",
+        "earliest_detected_at": "2026-12-24T09:56:55.813049+07:00",
+        "earliest_detected_price": 278.67999267578125,
+        "ttl_completed_sessions": null,
+        "continuation_candidate": false,
+        "continuation_requires_catalyst_match": false,
+        "catalyst_key_status": "UNRESOLVED_PRICING_ONLY",
+        "buy_gate_eligible": null
+      }
+    },
+    {
+      "intake_id": "PRICE|LEN|2026-12-23|SECTOR_UNDERPERFORM",
+      "event_key": "PRICE|LEN|2026-12-24",
+      "input_lane": "MARKET_PRICING",
+      "discovery_channel": "Runner3 Opportunity Radar Market Scanner",
+      "verification": "MARKET_DATA_VERIFIED",
+      "event_economic_change": "LEN triggered market-pricing anomaly: SECTOR_UNDERPERFORM",
+      "measurable_variable": "",
+      "first_order_impact": "",
+      "second_order_lead": "",
+      "affected_assets": "LEN",
+      "market_reaction": "adjusted 1D 0.89%; raw 1D 0.89%; adjusted 5D -9.45%; sector-relative 5D -11.89pp; volume 1.02x 20D; price 63.32",
+      "mispricing_hypothesis": "",
+      "route_engine": "Shock / Narrative Mispricing",
+      "lead_decision": "",
+      "last_checked": "2026-12-24T10:11:33.068591+07:00",
+      "source": {
+        "symbol": "LEN",
+        "name": "Lennar Corporation Class A Common Stock",
+        "exchange": "NYSE",
+        "sector": "Consumer Discretionary",
+        "industry": "Homebuilding",
+        "market_cap": 15063843133.0,
+        "market_cap_for_valuation_usd": null,
+        "market_cap_valuation_status": "VENDOR_ASOF_AND_SHARE_BASIS_UNVERIFIED",
+        "market_cap_quote_date_verified": false,
+        "snapshot_vs_completed_close_gap_pct": 4.819579624282255e-07,
+        "price": 63.31999969482422,
+        "adjusted_price": 63.31999969482422,
+        "ret_1d_pct": 0.8922902936070898,
+        "raw_ret_1d_pct": 0.8922902936070898,
+        "adjustment_gap_1d_pp": 0.0,
+        "adjustment_verified": true,
+        "raw_priority": 59.8,
+        "raw_triggers": [
+          "SECTOR_UNDERPERFORM"
+        ],
+        "volume_confirmation": false,
+        "last_date": "2026-12-23",
+        "discovery_state": "RAW_ANOMALY",
+        "earliest_detected_at": "2026-12-24T09:56:55.813049+07:00",
+        "earliest_detected_price": 63.31999969482422,
+        "ttl_completed_sessions": null,
+        "continuation_candidate": false,
+        "continuation_requires_catalyst_match": false,
+        "catalyst_key_status": "UNRESOLVED_PRICING_ONLY",
+        "buy_gate_eligible": null
+      }
+    },
+    {
+      "intake_id": "PRICE|LEN.B|2026-12-23|SECTOR_UNDERPERFORM",
+      "event_key": "PRICE|LEN.B|2026-12-24",
+      "input_lane": "MARKET_PRICING",
+      "discovery_channel": "Runner3 Opportunity Radar Market Scanner",
+      "verification": "MARKET_DATA_VERIFIED",
+      "event_economic_change": "LEN.B triggered market-pricing anomaly: SECTOR_UNDERPERFORM",
+      "measurable_variable": "",
+      "first_order_impact": "",
+      "second_order_lead": "",
+      "affected_assets": "LEN.B",
+      "market_reaction": "adjusted 1D 0.30%; raw 1D 0.30%; adjusted 5D -10.46%; sector-relative 5D -12.89pp; volume 1.09x 20D; price 60.96",
+      "mispricing_hypothesis": "",
+      "route_engine": "Shock / Narrative Mispricing",
+      "lead_decision": "",
+      "last_checked": "2026-12-24T10:11:33.068591+07:00",
+      "source": {
+        "symbol": "LEN.B",
+        "name": "Lennar Corporation Class B",
+        "exchange": "NYSE",
+        "sector": "Consumer Discretionary",
+        "industry": "Homebuilding",
+        "market_cap": 14502398569.0,
+        "market_cap_for_valuation_usd": null,
+        "market_cap_valuation_status": "VENDOR_ASOF_AND_SHARE_BASIS_UNVERIFIED",
+        "market_cap_quote_date_verified": false,
+        "snapshot_vs_completed_close_gap_pct": 1.5018493337848327e-06,
+        "price": 60.959999084472656,
+        "adjusted_price": 60.959999084472656,
+        "ret_1d_pct": 0.2961505574052392,
+        "raw_ret_1d_pct": 0.2961505574052392,
+        "adjustment_gap_1d_pp": 0.0,
+        "adjustment_verified": true,
+        "raw_priority": 59.0,
+        "raw_triggers": [
+          "SECTOR_UNDERPERFORM"
+        ],
+        "volume_confirmation": false,
+        "last_date": "2026-12-23",
+        "discovery_state": "RAW_ANOMALY",
+        "earliest_detected_at": "2026-12-24T09:56:55.813049+07:00",
+        "earliest_detected_price": 60.959999084472656,
+        "ttl_completed_sessions": null,
+        "continuation_candidate": false,
+        "continuation_requires_catalyst_match": false,
+        "catalyst_key_status": "UNRESOLVED_PRICING_ONLY",
+        "buy_gate_eligible": null
+      }
+    },
+    {
+      "intake_id": "PRICE|FMC|2026-12-23|SECTOR_UNDERPERFORM",
+      "event_key": "PRICE|FMC|2026-12-24",
+      "input_lane": "MARKET_PRICING",
+      "discovery_channel": "Runner3 Opportunity Radar Market Scanner",
+      "verification": "MARKET_DATA_VERIFIED",
+      "event_economic_change": "FMC triggered market-pricing anomaly: SECTOR_UNDERPERFORM",
+      "measurable_variable": "",
+      "first_order_impact": "",
+      "second_order_lead": "",
+      "affected_assets": "FMC",
+      "market_reaction": "adjusted 1D -1.50%; raw 1D -1.50%; adjusted 5D -8.36%; sector-relative 5D -12.60pp; volume 0.83x 20D; price 3.29",
+      "mispricing_hypothesis": "",
+      "route_engine": "Shock / Narrative Mispricing",
+      "lead_decision": "",
+      "last_checked": "2026-12-24T10:11:33.068591+07:00",
+      "source": {
+        "symbol": "FMC",
+        "name": "FMC Corporation Common Stock",
+        "exchange": "NYSE",
+        "sector": "Industrials",
+        "industry": "Major Chemicals",
+        "market_cap": 511787133.0,
+        "market_cap_for_valuation_usd": null,
+        "market_cap_valuation_status": "VENDOR_ASOF_AND_SHARE_BASIS_UNVERIFIED",
+        "market_cap_quote_date_verified": false,
+        "snapshot_vs_completed_close_gap_pct": 1.1594824655958291e-06,
+        "price": 3.2899999618530273,
+        "adjusted_price": 3.2899999618530273,
+        "ret_1d_pct": -1.4970045988375258,
+        "raw_ret_1d_pct": -1.4970045988375258,
+        "adjustment_gap_1d_pp": 0.0,
+        "adjustment_verified": true,
+        "raw_priority": 58.1,
+        "raw_triggers": [
+          "SECTOR_UNDERPERFORM"
+        ],
+        "volume_confirmation": false,
+        "last_date": "2026-12-23",
+        "discovery_state": "RAW_ANOMALY",
+        "earliest_detected_at": "2026-12-24T09:56:55.813049+07:00",
+        "earliest_detected_price": 3.2899999618530273,
+        "ttl_completed_sessions": null,
+        "continuation_candidate": false,
+        "continuation_requires_catalyst_match": false,
+        "catalyst_key_status": "UNRESOLVED_PRICING_ONLY",
+        "buy_gate_eligible": null
+      }
+    },
+    {
+      "intake_id": "PRICE|HAS|2026-12-23|SECTOR_UNDERPERFORM",
+      "event_key": "PRICE|HAS|2026-12-24",
+      "input_lane": "MARKET_PRICING",
+      "discovery_channel": "Runner3 Opportunity Radar Market Scanner",
+      "verification": "MARKET_DATA_VERIFIED",
+      "event_economic_change": "HAS triggered market-pricing anomaly: SECTOR_UNDERPERFORM",
+      "measurable_variable": "",
+      "first_order_impact": "",
+      "second_order_lead": "",
+      "affected_assets": "HAS",
+      "market_reaction": "adjusted 1D -0.09%; raw 1D -0.09%; adjusted 5D -8.86%; sector-relative 5D -11.30pp; volume 0.88x 20D; price 107.45",
+      "mispricing_hypothesis": "",
+      "route_engine": "Shock / Narrative Mispricing",
+      "lead_decision": "",
+      "last_checked": "2026-12-24T10:11:33.068591+07:00",
+      "source": {
+        "symbol": "HAS",
+        "name": "Hasbro Inc. Common Stock",
+        "exchange": "NASDAQ",
+        "sector": "Consumer Discretionary",
+        "industry": "Recreational Games/Products/Toys",
+        "market_cap": 15028235188.0,
+        "market_cap_for_valuation_usd": null,
+        "market_cap_valuation_status": "VENDOR_ASOF_AND_SHARE_BASIS_UNVERIFIED",
+        "market_cap_quote_date_verified": false,
+        "snapshot_vs_completed_close_gap_pct": 2.840165569395481e-06,
+        "price": 107.44999694824219,
+        "adjusted_price": 107.44999694824219,
+        "ret_1d_pct": -0.09298568170890142,
+        "raw_ret_1d_pct": -0.09298568170890142,
+        "adjustment_gap_1d_pp": 0.0,
+        "adjustment_verified": true,
+        "raw_priority": 58.0,
+        "raw_triggers": [
+          "SECTOR_UNDERPERFORM"
+        ],
+        "volume_confirmation": false,
+        "last_date": "2026-12-23",
+        "discovery_state": "RAW_ANOMALY",
+        "earliest_detected_at": "2026-12-24T09:56:55.813049+07:00",
+        "earliest_detected_price": 107.44999694824219,
+        "ttl_completed_sessions": null,
+        "continuation_candidate": false,
+        "continuation_requires_catalyst_match": false,
+        "catalyst_key_status": "UNRESOLVED_PRICING_ONLY",
+        "buy_gate_eligible": null
+      }
+    },
+    {
+      "intake_id": "PRICE|NVMI|2026-12-23|SECTOR_UNDERPERFORM",
+      "event_key": "PRICE|NVMI|2026-12-24",
+      "input_lane": "MARKET_PRICING",
+      "discovery_channel": "Runner3 Opportunity Radar Market Scanner",
+      "verification": "MARKET_DATA_VERIFIED",
+      "event_economic_change": "NVMI triggered market-pricing anomaly: SECTOR_UNDERPERFORM",
+      "measurable_variable": "",
+      "first_order_impact": "",
+      "second_order_lead": "",
+      "affected_assets": "NVMI",
+      "market_reaction": "adjusted 1D 1.00%; raw 1D 1.00%; adjusted 5D -6.95%; sector-relative 5D -10.32pp; volume 0.81x 20D; price 290.00",
+      "mispricing_hypothesis": "",
+      "route_engine": "Shock / Narrative Mispricing",
+      "lead_decision": "",
+      "last_checked": "2026-12-24T10:11:33.068591+07:00",
+      "source": {
+        "symbol": "NVMI",
+        "name": "Nova Ltd. Ordinary Shares",
+        "exchange": "NASDAQ",
+        "sector": "Technology",
+        "industry": "Electronic Components",
+        "market_cap": 9217061880.0,
+        "market_cap_for_valuation_usd": null,
+        "market_cap_valuation_status": "VENDOR_ASOF_AND_SHARE_BASIS_UNVERIFIED",
+        "market_cap_quote_date_verified": false,
+        "snapshot_vs_completed_close_gap_pct": 0.0,
+        "price": 290.0,
+        "adjusted_price": 290.0,
+        "ret_1d_pct": 0.9960246589330923,
+        "raw_ret_1d_pct": 0.9960246589330923,
+        "adjustment_gap_1d_pp": 0.0,
+        "adjustment_verified": true,
+        "raw_priority": 55.2,
+        "raw_triggers": [
+          "SECTOR_UNDERPERFORM"
+        ],
+        "volume_confirmation": false,
+        "last_date": "2026-12-23",
+        "discovery_state": "RAW_ANOMALY",
+        "earliest_detected_at": "2026-12-24T09:56:55.813049+07:00",
+        "earliest_detected_price": 290.0,
+        "ttl_completed_sessions": null,
+        "continuation_candidate": false,
+        "continuation_requires_catalyst_match": false,
+        "catalyst_key_status": "UNRESOLVED_PRICING_ONLY",
+        "buy_gate_eligible": null
+      }
+    },
+    {
+      "intake_id": "PRICE|TREE|2026-12-23|SECTOR_UNDERPERFORM",
+      "event_key": "PRICE|TREE|2026-12-24",
+      "input_lane": "MARKET_PRICING",
+      "discovery_channel": "Runner3 Opportunity Radar Market Scanner",
+      "verification": "MARKET_DATA_VERIFIED",
+      "event_economic_change": "TREE triggered market-pricing anomaly: SECTOR_UNDERPERFORM",
+      "measurable_variable": "",
+      "first_order_impact": "",
+      "second_order_lead": "",
+      "affected_assets": "TREE",
+      "market_reaction": "adjusted 1D -5.07%; raw 1D -5.07%; adjusted 5D -8.25%; sector-relative 5D -11.05pp; volume 0.81x 20D; price 36.35",
+      "mispricing_hypothesis": "",
+      "route_engine": "Shock / Narrative Mispricing",
+      "lead_decision": "",
+      "last_checked": "2026-12-24T10:11:33.068591+07:00",
+      "source": {
+        "symbol": "TREE",
+        "name": "LendingTree Inc. Common Stock",
+        "exchange": "NASDAQ",
+        "sector": "Finance",
+        "industry": "Finance: Consumer Services",
+        "market_cap": 510506197.0,
+        "market_cap_for_valuation_usd": null,
+        "market_cap_valuation_status": "VENDOR_ASOF_AND_SHARE_BASIS_UNVERIFIED",
+        "market_cap_quote_date_verified": false,
+        "snapshot_vs_completed_close_gap_pct": 4.197741332312432e-06,
+        "price": 36.349998474121094,
+        "adjusted_price": 36.349998474121094,
+        "ret_1d_pct": -5.0666032776707,
+        "raw_ret_1d_pct": -5.0666032776707,
+        "adjustment_gap_1d_pp": 0.0,
+        "adjustment_verified": true,
+        "raw_priority": 54.2,
+        "raw_triggers": [
+          "SECTOR_UNDERPERFORM"
+        ],
+        "volume_confirmation": false,
+        "last_date": "2026-12-23",
+        "discovery_state": "RAW_ANOMALY",
+        "earliest_detected_at": "2026-12-24T09:56:55.813049+07:00",
+        "earliest_detected_price": 36.349998474121094,
+        "ttl_completed_sessions": null,
+        "continuation_candidate": false,
+        "continuation_requires_catalyst_match": false,
+        "catalyst_key_status": "UNRESOLVED_PRICING_ONLY",
+        "buy_gate_eligible": null
+      }
+    },
+    {
+      "intake_id": "PRICE|ODC|2026-12-23|SECTOR_UNDERPERFORM",
+      "event_key": "PRICE|ODC|2026-12-24",
+      "input_lane": "MARKET_PRICING",
+      "discovery_channel": "Runner3 Opportunity Radar Market Scanner",
+      "verification": "MARKET_DATA_VERIFIED",
+      "event_economic_change": "ODC triggered market-pricing anomaly: SECTOR_UNDERPERFORM",
+      "measurable_variable": "",
+      "first_order_impact": "",
+      "second_order_lead": "",
+      "affected_assets": "ODC",
+      "market_reaction": "adjusted 1D -3.38%; raw 1D -3.38%; adjusted 5D -7.90%; sector-relative 5D -10.34pp; volume 0.89x 20D; price 65.39",
+      "mispricing_hypothesis": "",
+      "route_engine": "Shock / Narrative Mispricing",
+      "lead_decision": "",
+      "last_checked": "2026-12-24T10:11:33.068591+07:00",
+      "source": {
+        "symbol": "ODC",
+        "name": "Oil-Dri Corporation Of America Common Stock",
+        "exchange": "NYSE",
+        "sector": "Consumer Discretionary",
+        "industry": "Miscellaneous manufacturing industries",
+        "market_cap": 946352394.0,
+        "market_cap_for_valuation_usd": null,
+        "market_cap_valuation_status": "VENDOR_ASOF_AND_SHARE_BASIS_UNVERIFIED",
+        "market_cap_quote_date_verified": false,
+        "snapshot_vs_completed_close_gap_pct": 9.334020001361409e-07,
+        "price": 65.38999938964844,
+        "adjusted_price": 65.38999938964844,
+        "ret_1d_pct": -3.3835710774253958,
+        "raw_ret_1d_pct": -3.3835710774253958,
+        "adjustment_gap_1d_pp": 0.0,
+        "adjustment_verified": true,
+        "raw_priority": 53.1,
+        "raw_triggers": [
+          "SECTOR_UNDERPERFORM"
+        ],
+        "volume_confirmation": false,
+        "last_date": "2026-12-23",
+        "discovery_state": "RAW_ANOMALY",
+        "earliest_detected_at": "2026-12-24T09:56:55.813049+07:00",
+        "earliest_detected_price": 65.38999938964844,
+        "ttl_completed_sessions": null,
+        "continuation_candidate": false,
+        "continuation_requires_catalyst_match": false,
+        "catalyst_key_status": "UNRESOLVED_PRICING_ONLY",
+        "buy_gate_eligible": null
+      }
+    }
+  ]
 }
