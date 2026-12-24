@@ -1,16 +1,16 @@
 {
   "schema_version": 2.0,
-  "generated_at": "2026-12-24T10:11:33.068591+07:00",
+  "generated_at": "2026-12-24T18:58:08.879744+07:00",
   "source_session_date": "2026-12-23",
   "expected_latest_completed_us_session": "2026-12-23",
-  "status": "DEGRADED",
-  "reason_code": "INSUFFICIENT_FRESH_SESSION_COVERAGE",
-  "complete": false,
-  "signal_count": 16,
-  "prefilter_count": 1499,
+  "status": "COMPLETE",
+  "reason_code": null,
+  "complete": true,
+  "signal_count": 59,
+  "prefilter_count": 2570,
   "prefilter_schema": "opportunity-radar-market-prefilter-v1",
-  "prefilter_sha256": "198d2eb309a02a0e665bb38f288da83c4cd7c0aa98f0948a3337fcb96829a677",
-  "prefilter_built_utc": "2026-12-24T03:11:33.068591+00:00",
+  "prefilter_sha256": "77cbb21caf5e6632d8b2b2f98bc6e4ce407818b512da81ba218a57667034d980",
+  "prefilter_built_utc": "2026-12-24T11:58:08.879744+00:00",
   "prefilter_source": "data/opportunity-radar/market-prefilter.json",
   "scanner_version": "2.4-session-action-integrity",
   "d1_checkpoint_binding": {
@@ -24,270 +24,28 @@
   "history_requested": 2573,
   "history_returned": 2573,
   "history_coverage": 1.0,
-  "fresh_history_coverage": 0.5825884181888845,
-  "stale_history_suppressed": 1074,
+  "fresh_history_coverage": 0.9988340458608628,
+  "stale_history_suppressed": 3,
   "freshness_recovery": {
-    "stale_before_retry": 1074,
-    "retry_attempted": 62,
+    "stale_before_retry": 3,
+    "retry_attempted": 3,
     "retry_recovered": 0,
     "retry_errors": 0,
-    "retry_unattempted": 1012,
+    "retry_unattempted": 0,
     "retry_source": "YAHOO_EXPLICIT_WINDOW_SERIAL",
-    "independent_snapshot_shocks_unverified": [
-      {
-        "symbol": "FRMI",
-        "pctchange": 19.786,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "CTY",
-        "pctchange": -15.973,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "CRML",
-        "pctchange": 14.286,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "PSIX",
-        "pctchange": 13.297,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "DJT",
-        "pctchange": -12.397,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "EOSE",
-        "pctchange": 12.214,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "NUAI",
-        "pctchange": 11.937,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "ANT",
-        "pctchange": 10.925,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "ALM",
-        "pctchange": 10.299,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "XTND",
-        "pctchange": -9.722,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "ELMT",
-        "pctchange": 9.023,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "IAM",
-        "pctchange": 8.698,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "TIGR",
-        "pctchange": -8.647,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "BAND",
-        "pctchange": -8.62,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "APLD",
-        "pctchange": 8.427,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "BHF",
-        "pctchange": 8.288,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "AGLT",
-        "pctchange": -8.091,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "CBIO",
-        "pctchange": -7.898,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "ABVX",
-        "pctchange": 7.754,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "ERAS",
-        "pctchange": 7.735,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "NXDR",
-        "pctchange": -7.666,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "VERA",
-        "pctchange": 7.633,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "AVEX",
-        "pctchange": -7.583,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "LAES",
-        "pctchange": -7.252,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "WING",
-        "pctchange": 7.154,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      },
-      {
-        "symbol": "BRVE",
-        "pctchange": -7.046,
-        "verification": "UNVERIFIED_SNAPSHOT_ONLY",
-        "action": "NO_SIGNAL"
-      }
-    ],
-    "wide_retry_skipped_reason": "LOW_PROBE_RECOVERY",
+    "independent_snapshot_shocks_unverified": [],
+    "wide_retry_skipped_reason": null,
     "nasdaq_raw_shock_probe": {
-      "source": "NASDAQ_PUBLIC_HISTORICAL_RAW_OHLC",
-      "source_session_date": "2026-12-23",
-      "policy": "DIAGNOSTIC_ONLY_NOT_ADJUSTED_NO_SIGNALS_NO_COVERAGE_CREDIT",
-      "requested": 20,
-      "confirmed_raw_moves": [],
-      "unverified": [
-        {
-          "symbol": "FRMI",
-          "reason": "FETCH_OR_PARSE_ReadTimeout"
-        },
-        {
-          "symbol": "CTY",
-          "reason": "FETCH_OR_PARSE_ReadTimeout"
-        },
-        {
-          "symbol": "CRML",
-          "reason": "FETCH_OR_PARSE_ReadTimeout"
-        },
-        {
-          "symbol": "PSIX",
-          "reason": "FETCH_OR_PARSE_ReadTimeout"
-        },
-        {
-          "symbol": "DJT",
-          "reason": "FETCH_OR_PARSE_ReadTimeout"
-        },
-        {
-          "symbol": "EOSE",
-          "reason": "FETCH_OR_PARSE_ReadTimeout"
-        },
-        {
-          "symbol": "NUAI",
-          "reason": "FETCH_OR_PARSE_ReadTimeout"
-        },
-        {
-          "symbol": "ANT",
-          "reason": "FETCH_OR_PARSE_ReadTimeout"
-        },
-        {
-          "symbol": "ALM",
-          "reason": "FETCH_OR_PARSE_ReadTimeout"
-        },
-        {
-          "symbol": "XTND",
-          "reason": "FETCH_OR_PARSE_ReadTimeout"
-        },
-        {
-          "symbol": "ELMT",
-          "reason": "FETCH_OR_PARSE_ReadTimeout"
-        },
-        {
-          "symbol": "IAM",
-          "reason": "FETCH_OR_PARSE_ReadTimeout"
-        },
-        {
-          "symbol": "TIGR",
-          "reason": "FETCH_OR_PARSE_ReadTimeout"
-        },
-        {
-          "symbol": "BAND",
-          "reason": "FETCH_OR_PARSE_ReadTimeout"
-        },
-        {
-          "symbol": "APLD",
-          "reason": "FETCH_OR_PARSE_ReadTimeout"
-        },
-        {
-          "symbol": "BHF",
-          "reason": "FETCH_OR_PARSE_ReadTimeout"
-        },
-        {
-          "symbol": "AGLT",
-          "reason": "FETCH_OR_PARSE_ReadTimeout"
-        },
-        {
-          "symbol": "CBIO",
-          "reason": "FETCH_OR_PARSE_ReadTimeout"
-        },
-        {
-          "symbol": "ABVX",
-          "reason": "FETCH_OR_PARSE_ReadTimeout"
-        },
-        {
-          "symbol": "ERAS",
-          "reason": "FETCH_OR_PARSE_ReadTimeout"
-        }
-      ],
-      "errors": 20
+      "policy": "NOT_NEEDED_FRESH_COVERAGE_PASS",
+      "requested": 0,
+      "confirmed_raw_moves": []
     }
   },
   "snapshot_ok": true,
   "snapshot_error": null,
-  "early_watch": 4,
-  "early_watch_emitted": 4,
-  "raw_anomaly_emitted": 12,
+  "early_watch": 14,
+  "early_watch_emitted": 14,
+  "raw_anomaly_emitted": 45,
   "continuation": 0,
   "corporate_action_suppressed": 0,
   "corporate_action_unverified_suppressed": 0,
